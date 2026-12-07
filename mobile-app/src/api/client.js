@@ -1,8 +1,11 @@
 import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-export const DEFAULT_API_URL = 'http://192.168.1.100:8084/api/v1';
+export const DEFAULT_API_URL = 'http://10.132.42.107:8084/api/v1';
+const LEGACY_API_URLS = ['http://192.168.1.100:8084/api/v1'];
 const API_URL_KEY = 'erp_api_url';
+
+const normalizeApiUrl = (url) => String(url || '').trim().replace(/\/+$/, '');
 
 let api = axios.create({
   baseURL: DEFAULT_API_URL,
@@ -11,12 +14,14 @@ let api = axios.create({
 });
 
 export const getApiUrl = async () => {
-  const saved = await AsyncStorage.getItem(API_URL_KEY);
-  return saved || DEFAULT_API_URL;
+  const saved = normalizeApiUrl(await AsyncStorage.getItem(API_URL_KEY));
+  if (!saved || LEGACY_API_URLS.includes(saved)) return DEFAULT_API_URL;
+  return saved;
 };
 
 export const setApiUrl = async (url) => {
-  const clean = url.trim().replace(/\/+$/, '');
+  const clean = normalizeApiUrl(url);
+  if (!/^https?:\/\//i.test(clean)) throw new Error('Server URL must start with http:// or https://');
   await AsyncStorage.setItem(API_URL_KEY, clean);
   api.defaults.baseURL = clean;
   return clean;

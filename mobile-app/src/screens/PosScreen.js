@@ -314,7 +314,7 @@ export default function PosScreen() {
             ) : null}
           </View>
 
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.catScroll} contentContainerStyle={{ paddingHorizontal: 12 }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.catScroll} contentContainerStyle={styles.catScrollContent}>
             {loadingCats ? <ActivityIndicator color="#4f46e5" /> : categories.map((cat) => (
               <TouchableOpacity
                 key={cat.id}
@@ -424,8 +424,9 @@ const styles = StyleSheet.create({
   cartPane: { width: 380, borderLeftWidth: 1, borderLeftColor: '#e5e7eb', backgroundColor: '#fff' },
   searchRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#fff', marginHorizontal: 12, marginBottom: 10, borderRadius: 10, paddingHorizontal: 12, borderWidth: 1, borderColor: '#e5e7eb', height: 46 },
   searchInput: { flex: 1, fontSize: 14, color: '#111827' },
-  catScroll: { maxHeight: 52, marginBottom: 10 },
-  catChip: { paddingHorizontal: 14, paddingVertical: 8, backgroundColor: '#fff', borderRadius: 20, marginRight: 8, borderWidth: 1, borderColor: '#e5e7eb' },
+  catScroll: { flexGrow: 0, flexShrink: 0, marginBottom: 8 },
+  catScrollContent: { paddingHorizontal: 12, alignItems: 'center' },
+  catChip: { paddingHorizontal: 14, paddingVertical: 6, backgroundColor: '#fff', borderRadius: 20, marginRight: 8, borderWidth: 1, borderColor: '#e5e7eb' },
   catChipActive: { backgroundColor: '#4f46e5', borderColor: '#4f46e5' },
   catChipText: { color: '#374151', fontSize: 13, fontWeight: '600' },
   catChipTextActive: { color: '#fff' },

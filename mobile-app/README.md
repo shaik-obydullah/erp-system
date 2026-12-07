@@ -46,7 +46,7 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 On first launch, open **Settings** and set the API URL to your ERP backend, for example:
 
 ```text
-http://192.168.1.50:8084/api/v1
+http://10.132.42.107:8084/api/v1
 ```
 
 The tablet must be able to reach the ERP server over Wi-Fi. `localhost` will not work from the tablet.

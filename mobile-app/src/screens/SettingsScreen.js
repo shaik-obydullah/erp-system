@@ -63,7 +63,7 @@ export default function SettingsScreen() {
           value={serverUrl}
           onChangeText={setServerUrlState}
           autoCapitalize="none"
-          placeholder="http://192.168.1.100:8084/api/v1"
+          placeholder="http://10.132.42.107:8084/api/v1"
         />
         <Text style={styles.hint}>
           Set this to your ERP server's LAN IP so your tablet can connect. Make sure the tablet and server are on the same Wi‑Fi.

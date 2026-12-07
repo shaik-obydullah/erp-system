@@ -78,11 +78,11 @@ export default function LoginScreen() {
                 value={serverUrl}
                 onChangeText={setServerUrl}
                 autoCapitalize="none"
-                placeholder="http://192.168.1.100:8084/api/v1"
+                placeholder="http://10.132.42.107:8084/api/v1"
                 placeholderTextColor="#9ca3af"
               />
               <Text style={styles.hint}>
-                Use your computer's LAN IP so the tablet can connect. Example: http://192.168.1.50:8084/api/v1
+                Use your computer's LAN IP so the tablet can connect. Example: http://10.132.42.107:8084/api/v1
               </Text>
             </View>
           ) : null}
